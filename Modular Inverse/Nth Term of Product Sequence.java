@@ -1,0 +1,42 @@
+class Solution {
+  public:
+    const long long MOD = 1000000007;
+
+    long long power(long long a, long long b) {
+        long long r = 1;
+        while (b) {
+            if (b & 1) r = r * a % MOD;
+            a = a * a % MOD;
+            b >>= 1;
+        }
+        return r;
+    }
+
+    int findNthTerm(int n, vector<int>& arr) {
+        int k = arr.size();
+
+        vector<long long> f(n + 1), inv(n + 1);
+
+        long long p = 1, ip = 1;
+
+        for (int i = 0; i < k; i++) {
+            f[i] = arr[i];
+            inv[i] = power(arr[i], MOD - 2);
+            p = p * f[i] % MOD;
+            ip = ip * inv[i] % MOD;
+        }
+
+        for (int i = k; i <= n; i++) {
+            f[i] = p;
+            inv[i] = ip;
+
+            p = p * f[i] % MOD;
+            p = p * inv[i - k] % MOD;
+
+            ip = ip * inv[i] % MOD;
+            ip = ip * f[i - k] % MOD;
+        }
+
+        return f[n];
+    }
+};
