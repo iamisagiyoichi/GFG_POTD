@@ -1,23 +1,23 @@
 class Solution {
-  public:
-    const long long MOD = 1000000007;
+    static final long MOD = 1000000007;
 
-    long long power(long long a, long long b) {
-        long long r = 1;
-        while (b) {
-            if (b & 1) r = r * a % MOD;
+    long power(long a, long b) {
+        long r = 1;
+        while (b > 0) {
+            if ((b & 1) == 1) r = r * a % MOD;
             a = a * a % MOD;
             b >>= 1;
         }
         return r;
     }
 
-    int findNthTerm(int n, vector<int>& arr) {
-        int k = arr.size();
+    public int findNthTerm(int n, int[] arr) {
+        int k = arr.length;
 
-        vector<long long> f(n + 1), inv(n + 1);
+        long[] f = new long[n + 1];
+        long[] inv = new long[n + 1];
 
-        long long p = 1, ip = 1;
+        long p = 1, ip = 1;
 
         for (int i = 0; i < k; i++) {
             f[i] = arr[i];
@@ -37,6 +37,6 @@ class Solution {
             ip = ip * f[i - k] % MOD;
         }
 
-        return f[n];
+        return (int) f[n];
     }
-};
+}
